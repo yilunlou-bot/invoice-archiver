@@ -1,0 +1,43 @@
+# ============================================================
+# invoice-archiver 配置文件
+# 填写你自己的信息后，skill 和脚本会自动读取这里的设置
+# ============================================================
+
+# ---------- 邮箱设置（仅需从邮箱下载发票时填写）----------
+email:
+  host: imap.126.com          # 126邮箱: imap.126.com | QQ邮箱: imap.qq.com | 企业邮箱: 按实际填写
+  port: 993
+  user: "yourname@126.com"    # 你的邮箱地址
+  password: "your_auth_code"  # 邮箱授权码（不是登录密码）
+  days_back: 31               # 下载最近多少天的发票邮件
+
+# ---------- 路径设置 ----------
+paths:
+  # 邮箱附件临时下载目录（脚本会自动创建）
+  download_temp: "~/Downloads/发票附件"
+
+  # 发票最终归档目录（你的实际发票文件夹路径）
+  archive: "~/Documents/发票"
+
+  # Excel 统计表输出路径（留空则放在 archive 同级目录）
+  excel_output: ""            # 示例: "~/Documents/发票统计表.xlsx"
+
+# ---------- 命名格式 ----------
+naming:
+  # 支持的占位符: {unit}=开票单位  {date}=开票日期(YYYYMMDD)  {amount}=金额
+  pattern: "{unit}_{date}_{amount}元"
+  # 示例结果: 深圳市某餐饮公司_20260426_218.00元.pdf
+
+# ---------- 过滤设置 ----------
+filter:
+  # 只保留以下格式（其余删除）
+  keep_extensions:
+    - .pdf
+  # 识别为发票邮件的关键词（在主题或附件名中命中即下载）
+  keywords:
+    - 发票
+    - invoice
+    - 电子发票
+    - dzfp
+    - digital
+    - 税务
